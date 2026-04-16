@@ -1,0 +1,15 @@
+/* Minimal sidebar */
+.sidebar, .manager-sidebar, .sa-sidebar, .ba-sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+.nav-link, .sa-link, .ba-link {
+  border-radius: 10px;
+  color: var(--text);
+}
+
+.nav-link.active, .sa-link.active, .ba-link.active {
+  background: var(--surface-2);
+  font-weight: 600;
+}

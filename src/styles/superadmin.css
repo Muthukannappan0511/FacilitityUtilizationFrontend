@@ -1,0 +1,162 @@
+
+:root {
+  --sa-dark-bg: #0f172a;
+  --sa-dark-panel: #111827;
+  --sa-dark-border: #1f2937;
+  --sa-primary: #6366f1;
+
+  --sa-light-bg: #f8fafc;
+  --sa-light-panel: #ffffff;
+
+  --sa-text-dark: #e5e7eb;
+  --sa-text-muted-dark: #9ca3af;
+
+  --sa-text-light: #0f172a;
+  --sa-text-muted-light: #64748b;
+}
+
+.sa-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sa-sidebar {
+  width: 240px;
+  background: var(--sa-dark-panel);
+  border-right: 1px solid var(--sa-dark-border);
+  padding: 20px 0;
+  color: var(--sa-text-dark);
+}
+
+/* Brand */
+.sa-brand {
+  padding: 0 20px 16px;
+}
+
+.sa-brand-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.sa-brand-sub {
+  font-size: 12px;
+  color: var(--sa-text-muted-dark);
+}
+
+/* Navigation */
+.sa-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sa-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  color: var(--sa-text-muted-dark);
+  text-decoration: none;
+}
+
+.sa-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--sa-text-dark);
+}
+
+.sa-link.active {
+  background: rgba(99, 102, 241, 0.18);
+  color: var(--sa-primary);
+}
+
+
+.sa-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--sa-light-bg);
+}
+
+
+.sa-topbar {
+  background: var(--sa-dark-panel);
+  border-bottom: 1px solid var(--sa-dark-border);
+  padding: 14px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: var(--sa-text-dark);
+}
+
+.sa-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+
+.sa-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  position: relative;
+}
+
+.sa-profile i {
+  font-size: 28px;
+}
+
+.sa-profile-info {
+  text-align: right;
+}
+
+.sa-role {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sa-email {
+  font-size: 12px;
+  color: var(--sa-text-muted-dark);
+}
+
+/* Dropdown */
+.sa-profile-menu {
+  position: absolute;
+  right: 0;
+  top: 48px;
+  background: var(--sa-dark-panel);
+  border: 1px solid var(--sa-dark-border);
+  border-radius: 10px;
+  min-width: 170px;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.sa-profile-menu button {
+  width: 100%;
+  padding: 10px 14px;
+  background: none;
+  border: none;
+  color: var(--sa-text-dark);
+  text-align: left;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sa-profile-menu button:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.sa-profile-menu .danger {
+  color: #f87171;
+}
+
+.sa-content {
+  flex: 1;
+  padding: 20px;
+  background: var(--sa-light-bg);
+  color: var(--sa-text-light);
+}

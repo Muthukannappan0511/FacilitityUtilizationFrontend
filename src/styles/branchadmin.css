@@ -1,0 +1,309 @@
+/* =========================================================
+   BRANCH ADMIN THEME — Dark Sidebar + Dark Topbar + White Cards
+   Matches template screenshot style
+========================================================= */
+
+:root {
+  /* Layout */
+  --ba-bg: #f3f5f9;              /* main content bg */
+  --ba-card: #ffffff;            /* cards */
+  --ba-border: rgba(17, 24, 39, 0.12);
+  --ba-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+  --ba-radius: 12px;
+
+  /* Sidebar + Topbar (dark) */
+  --ba-dark: #0b1b2b;            /* topbar + sidebar base */
+  --ba-dark-2: #081525;          /* deeper area */
+  --ba-dark-border: rgba(255, 255, 255, 0.10);
+
+  /* Text */
+  --ba-text: #111827;
+  --ba-muted: #6b7280;
+
+  /* Dark text */
+  --ba-dark-text: rgba(255, 255, 255, 0.92);
+  --ba-dark-muted: rgba(255, 255, 255, 0.65);
+
+  /* Accent for active menu */
+  --ba-accent: #3b82f6;
+  --ba-accent-soft: rgba(59, 130, 246, 0.18);
+
+  /* Focus ring */
+  --ba-focus: rgba(59, 130, 246, 0.22);
+}
+
+/* Base */
+body {
+  background: var(--ba-bg);
+  color: var(--ba-text);
+}
+
+/* =========================================================
+   Wrapper layout
+========================================================= */
+.ba-wrapper {
+  display: flex;
+  min-height: 100vh;
+  background: var(--ba-bg);
+}
+
+/* =========================================================
+   Sidebar (sticky + dark)
+========================================================= */
+.ba-sidebar {
+  width: 250px;
+  background: linear-gradient(180deg, var(--ba-dark) 0%, var(--ba-dark-2) 100%);
+  border-right: 1px solid var(--ba-dark-border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Brand */
+.ba-brand {
+  padding: 18px 16px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+
+.ba-brand-title {
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--ba-dark-text);
+  letter-spacing: 0.2px;
+}
+
+.ba-brand-sub {
+  font-size: 12px;
+  color: var(--ba-dark-muted);
+  margin-top: 3px;
+}
+
+/* Sidebar body (nav scroll + logout bottom) */
+.ba-sidebar-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px;
+}
+
+/* Nav list */
+.ba-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Nav link */
+.ba-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: rgba(255,255,255,0.86);
+  font-weight: 650;
+  border: 1px solid transparent;
+  transition: background 160ms ease, border-color 160ms ease, transform 120ms ease;
+}
+
+.ba-link i {
+  font-size: 16px;
+  color: rgba(255,255,255,0.74);
+}
+
+/* Hover */
+.ba-link:hover {
+  background: rgba(255,255,255,0.06);
+  transform: translateY(-1px);
+}
+
+/* Active (match template highlight) */
+.ba-link.active {
+  background: var(--ba-accent-soft);
+  border-color: rgba(59, 130, 246, 0.28);
+}
+
+.ba-link.active i {
+  color: rgba(255,255,255,0.95);
+}
+
+/* Logout pinned bottom */
+.ba-logout {
+  margin-top: auto;
+  width: 100%;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-weight: 750;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,0.90);
+  transition: background 160ms ease;
+}
+
+.ba-logout:hover {
+  background: rgba(255,255,255,0.10);
+}
+
+/* =========================================================
+   Main + Topbar (sticky + dark)
+========================================================= */
+.ba-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Topbar */
+.ba-topbar {
+  height: 56px;
+  background: var(--ba-dark);
+  color: var(--ba-dark-text);
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.20);
+}
+
+.ba-topbar-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.ba-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ba-topbar-right i {
+  font-size: 18px;
+  color: rgba(255,255,255,0.92);
+}
+
+/* User on top-right */
+.ba-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 6px;
+}
+
+.ba-user-avatar i {
+  font-size: 22px;
+  color: rgba(255,255,255,0.92);
+}
+
+.ba-user-info {
+  line-height: 1.05;
+}
+
+.ba-user-name {
+  font-weight: 800;
+  font-size: 12px;
+  color: rgba(255,255,255,0.92);
+}
+
+.ba-user-email {
+  font-size: 11px;
+  color: rgba(255,255,255,0.70);
+}
+
+/* =========================================================
+   Content area (light bg, scroll)
+========================================================= */
+.ba-content {
+  padding: 18px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--ba-bg);
+}
+
+/* =========================================================
+   White cards inside dashboard/content (protective feel)
+========================================================= */
+.ba-content .card,
+.ba-content .shadow-sm {
+  background: var(--ba-card) !important;
+  border: 1px solid var(--ba-border) !important;
+  border-radius: var(--ba-radius) !important;
+  box-shadow: var(--ba-shadow) !important;
+}
+
+/* Table styles */
+.ba-content .table {
+  color: var(--ba-text);
+}
+
+.ba-content .table thead th {
+  font-size: 12px;
+  font-weight: 800;
+  color: rgba(17, 24, 39, 0.80);
+  border-bottom: 1px solid rgba(17, 24, 39, 0.10);
+}
+
+.ba-content .table td {
+  font-size: 13px;
+  vertical-align: middle;
+  border-color: rgba(17, 24, 39, 0.08);
+}
+
+.table-light {
+  --bs-table-bg: rgba(17, 24, 39, 0.03);
+}
+
+/* Form controls - "protective" focus */
+.form-control,
+.form-select {
+  border-radius: 12px;
+  border: 1px solid rgba(17, 24, 39, 0.12);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: rgba(59, 130, 246, 0.55);
+  box-shadow: 0 0 0 4px var(--ba-focus);
+}
+
+/* Buttons */
+.btn,
+.btn-sm {
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.btn-dark {
+  background: #111827 !important;
+  border: none !important;
+}
+
+.btn-outline-secondary {
+  border-color: rgba(17, 24, 39, 0.20) !important;
+}
+
+/* StatCard spacing consistency */
+.row.g-3 > [class*="col-"] .card {
+  min-height: 78px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .ba-sidebar { width: 220px; }
+  .ba-content { padding: 14px; }
+}

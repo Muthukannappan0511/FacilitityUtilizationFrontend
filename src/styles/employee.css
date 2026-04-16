@@ -1,0 +1,163 @@
+/* =========================
+   Layout Wrapper
+========================= */
+.emp-wrapper {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f6f7fb;
+}
+
+/* =========================
+   Sidebar
+========================= */
+.emp-sidebar {
+    width: 240px;
+    background-color: #ffffff;
+    border-right: 1px solid #e6e6e6;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Brand */
+.emp-brand {
+    padding: 20px;
+    border-bottom: 1px solid #e6e6e6;
+}
+
+.emp-brand-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111;
+}
+
+.emp-brand-sub {
+    font-size: 12px;
+    color: #777;
+    margin-top: 4px;
+}
+
+/* Sidebar body */
+.emp-sidebar-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navigation */
+.emp-nav {
+    flex: 1;
+    padding: 12px 0;
+}
+
+.emp-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    font-size: 14px;
+    color: #444;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.emp-link i {
+    font-size: 16px;
+}
+
+.emp-link:hover {
+    background-color: #f2f3f7;
+    color: #000;
+}
+
+.emp-link.active {
+    background-color: #eef1ff;
+    color: #1d2cff;
+    font-weight: 600;
+}
+
+/* Logout (Pinned Bottom) */
+.emp-logout {
+    margin-top: auto;
+    padding: 14px 20px;
+    border: none;
+    background: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #c0392b;
+    cursor: pointer;
+}
+
+.emp-logout:hover {
+    background-color: #fdecea;
+}
+
+/* =========================
+   Main Content Area
+========================= */
+.emp-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Topbar */
+.emp-topbar {
+    height: 56px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e6e6e6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.emp-topbar-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111;
+}
+
+.emp-user {
+    font-size: 13px;
+    color: #555;
+}
+
+/* Page Content */
+.emp-content {
+    padding: 20px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* =========================
+   Cards / Tables
+========================= */
+.card {
+    background-color: #ffffff;
+    border-radius: 8px;
+}
+
+.table th {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.table td {
+    font-size: 13px;
+}
+
+/* =========================
+   Responsive
+========================= */
+@media (max-width: 768px) {
+    .emp-sidebar {
+        width: 200px;
+    }
+
+    .emp-content {
+        padding: 16px;
+    }
+}

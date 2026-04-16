@@ -1,0 +1,266 @@
+/* =========================================================
+   COMMON LAYOUT THEME (ALL PORTALS)
+   - Dark sidebar + dark topbar
+   - Light content background
+   - White cards
+   - Sticky sidebar + sticky topbar
+========================================================= */
+
+:root{
+  --app-bg: #f3f5f9;
+  --card-bg: #ffffff;
+  --border: rgba(17, 24, 39, 0.12);
+  --shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+  --radius: 12px;
+
+  --shell: #0b1b2b;       /* topbar */
+  --shell2: #081525;      /* sidebar gradient */
+  --shell-border: rgba(255,255,255,0.10);
+
+  --text: #111827;
+  --muted: #6b7280;
+  --shell-text: rgba(255,255,255,0.92);
+  --shell-muted: rgba(255,255,255,0.68);
+
+  --accent: #3b82f6;
+  --accent-soft: rgba(59,130,246,0.18);
+  --focus: rgba(59,130,246,0.22);
+}
+
+body{
+  background: var(--app-bg);
+  color: var(--text);
+}
+
+/* ===== Shell wrapper ===== */
+.app-shell{
+  display:flex;
+  min-height:100vh;
+  background:var(--app-bg);
+}
+
+/* ===== Sidebar ===== */
+.app-sidebar{
+  width:250px;
+  background: linear-gradient(180deg, var(--shell) 0%, var(--shell2) 100%);
+  border-right:1px solid var(--shell-border);
+  position:sticky;
+  top:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  padding:18px 14px 14px;
+}
+
+.app-brand{
+  padding-bottom:14px;
+  border-bottom:1px solid rgba(255,255,255,0.10);
+}
+
+.app-brand-title{
+  font-weight:800;
+  font-size:15px;
+  color:var(--shell-text);
+  margin:0;
+  letter-spacing:0.2px;
+}
+.app-brand-sub{
+  font-size:12px;
+  color:var(--shell-muted);
+  margin-top:3px;
+}
+
+/* Nav */
+.app-nav{
+  margin-top:14px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  overflow-y:auto;
+  padding-right:4px;
+}
+
+.app-link{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  border-radius:10px;
+  text-decoration:none;
+  color:rgba(255,255,255,0.86);
+  font-weight:650;
+  border:1px solid transparent;
+  transition: background 160ms ease, border-color 160ms ease, transform 120ms ease;
+}
+
+.app-link i{
+  font-size:16px;
+  color:rgba(255,255,255,0.74);
+}
+
+.app-link:hover{
+  background:rgba(255,255,255,0.06);
+  transform:translateY(-1px);
+}
+
+.app-link.active{
+  background:var(--accent-soft);
+  border-color:rgba(59,130,246,0.28);
+}
+
+.app-logout{
+  margin-top:auto;
+  width:100%;
+  border:1px solid rgba(255,255,255,0.14);
+  background:rgba(255,255,255,0.06);
+  border-radius:10px;
+  padding:10px 12px;
+  font-weight:750;
+  cursor:pointer;
+  color:rgba(255,255,255,0.90);
+}
+
+.app-logout:hover{
+  background:rgba(255,255,255,0.10);
+}
+
+/* ===== Main ===== */
+.app-main{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ===== Topbar ===== */
+.app-topbar{
+  height:56px;
+  background:var(--shell);
+  color:var(--shell-text);
+  border-bottom:1px solid rgba(255,255,255,0.10);
+  position:sticky;
+  top:0;
+  z-index:50;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 18px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.20);
+}
+
+.app-title{
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:0.2px;
+}
+
+/* Topbar right */
+.app-topbar-right{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+/* Profile */
+.app-profile{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
+  position:relative;
+  padding:6px 10px;
+  border-radius:10px;
+}
+.app-profile:hover{
+  background:rgba(255,255,255,0.06);
+}
+.app-profile i{
+  font-size:22px;
+  color:rgba(255,255,255,0.92);
+}
+.app-profile-info{
+  line-height:1.05;
+}
+.app-role{
+  font-weight:800;
+  font-size:12px;
+  color:rgba(255,255,255,0.92);
+}
+.app-email{
+  font-size:11px;
+  color:rgba(255,255,255,0.70);
+}
+
+/* Profile dropdown menu */
+.app-profile-menu{
+  position:absolute;
+  right:0;
+  top:44px;
+  width:190px;
+  background:#0f2236;
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:12px;
+  box-shadow:0 16px 40px rgba(0,0,0,0.30);
+  overflow:hidden;
+  z-index:100;
+}
+
+.app-profile-menu button{
+  width:100%;
+  background:transparent;
+  border:none;
+  text-align:left;
+  padding:10px 12px;
+  color:rgba(255,255,255,0.92);
+  font-weight:700;
+  cursor:pointer;
+}
+.app-profile-menu button:hover{
+  background:rgba(255,255,255,0.06);
+}
+.app-profile-menu .danger{
+  color:#ffb4b4;
+}
+
+/* ===== Content ===== */
+.app-content{
+  padding:18px;
+  background:var(--app-bg);
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+}
+
+/* White cards everywhere */
+.card, .shadow-sm{
+  background:var(--card-bg) !important;
+  border:1px solid var(--border) !important;
+  border-radius:var(--radius) !important;
+  box-shadow:var(--shadow) !important;
+}
+
+/* Inputs */
+.form-control, .form-select{
+  border-radius:12px;
+  border:1px solid rgba(17,24,39,0.12);
+}
+.form-control:focus, .form-select:focus{
+  border-color:rgba(59,130,246,0.55);
+  box-shadow:0 0 0 4px var(--focus);
+}
+
+/* Tables */
+.table thead th{
+  font-size:12px;
+  font-weight:800;
+  color:rgba(17,24,39,0.80);
+}
+.table td{
+  font-size:13px;
+  vertical-align:middle;
+}
+
+@media (max-width: 992px){
+  .app-sidebar{ width:220px; }
+  .app-content{ padding:14px; }
+}

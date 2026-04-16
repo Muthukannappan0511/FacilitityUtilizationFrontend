@@ -1,0 +1,13 @@
+.booking-filters{
+  border-radius: 14px;
+}
+
+.booking-filters .form-label{
+  font-size: 12px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.booking-filters .form-control{
+  border-radius: 12px;
+}

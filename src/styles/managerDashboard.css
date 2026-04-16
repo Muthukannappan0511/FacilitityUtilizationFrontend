@@ -1,0 +1,37 @@
+.Chart-chart-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;  /* ✅ title left, selector right */
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* Title */
+.md-chart-title{
+  margin: 0;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+/* Selector stays compact on right */
+.md-room-select{
+  width: 170px;        /* ✅ fixed compact width */
+  flex: 0 0 auto;      /* ✅ prevents stretching */
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+/* Chart size control */
+.md-chart-wrap{
+  height: 300px;
+}
+
+/* Mobile: keep selector right but allow wrap if needed */
+@media (max-width: 768px){
+  .md-chart-header{
+    flex-wrap: wrap;
+  }
+  .md-room-select{
+    width: 160px;
+  }
+}

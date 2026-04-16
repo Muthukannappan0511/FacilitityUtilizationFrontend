@@ -1,0 +1,226 @@
+
+:root{
+  /* Neutral palette */
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f9fafb;
+
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e5e7eb;
+
+  /* One subtle accent (change if you want) */
+  --accent: #2563eb; /* calm blue */
+  --accent-soft: rgba(37,99,235,0.12);
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(15,23,42,0.06);
+  --shadow-md: 0 10px 26px rgba(15,23,42,0.10);
+
+  /* Radius */
+  --r-sm: 10px;
+  --r-md: 14px;
+
+  /* Spacing scale */
+  --p-1: 10px;
+  --p-2: 14px;
+  --p-3: 18px;
+  --p-4: 22px;
+}
+
+/* Page background */
+body{
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* =========================
+   Sidebar (layout level)
+   Works with your ManagerLayout classes:
+   .manager-layout, .manager-sidebar, .nav-links, .logout-btn
+========================= */
+
+.manager-layout{
+  background: var(--bg);
+}
+
+/* Sidebar container */
+.manager-sidebar{
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Brand */
+.manager-sidebar .brand{
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  margin-bottom: 2px;
+}
+.manager-sidebar .role-text{
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Nav links (make them feel like a real product) */
+.nav-links a{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  transition: background 160ms ease, transform 120ms ease;
+}
+
+.nav-links a:hover{
+  background: var(--surface-2);
+  transform: translateY(-1px);
+}
+
+.nav-links a.active{
+  background: var(--accent-soft);
+  color: var(--text);
+  border: 1px solid rgba(37,99,235,0.18);
+}
+
+/* Logout pinned bottom already via margin-top:auto in your CSS;
+   we just make it look like the other links */
+.logout-btn{
+  margin-top: auto;
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: var(--r-sm);
+  padding: 10px 12px;
+  font-weight: 700;
+  transition: background 160ms ease;
+}
+.logout-btn:hover{
+  background: #eef2ff;
+}
+
+/* =========================
+   Topbar
+========================= */
+.manager-topbar{
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+/* =========================
+   Dashboard Page
+   Wrap your page in <div className="md-page"> ... </div>
+========================= */
+
+.md-page{
+  width: 100%;
+}
+
+/* Summary cards grid spacing */
+.md-cards .card{
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
+}
+
+/* If you can, use .md-card class around StatCard to apply consistent padding */
+.md-card{
+  padding: 14px 16px;
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+}
+
+/* Typography hierarchy (value vs label) */
+.md-card .md-value{
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.3px;
+  color: var(--text);
+}
+
+.md-card .md-label{
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* Icon badge style (subtle) */
+.md-card .md-icon{
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(2,6,23,0.04);
+  border: 1px solid rgba(15,23,42,0.06);
+  color: var(--text);
+}
+
+/* =========================
+   Chart Card
+========================= */
+
+.md-chart-card{
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
+}
+
+/* Chart header row */
+.md-chart-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.md-chart-title{
+  font-weight: 800;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Room dropdown */
+.md-room-select{
+  min-width: 180px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.md-room-select:focus{
+  border-color: rgba(37,99,235,0.45);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  outline: none;
+}
+
+/* Chart container height (prevents oversized chart) */
+.md-chart-wrap{
+  height: 300px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px){
+  .md-chart-header{
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .md-room-select{
+    width: 100%;
+    min-width: 0;
+  }
+  .md-chart-wrap{
+    height: 260px;
+  }
+}
